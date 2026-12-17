@@ -9,13 +9,14 @@
         "effect": "EFFECT_ALLOW",
         "roles": ["visitor"]
       },
-
       {
         "actions": ["read", "write", "update", "unpublish", "delete"],
         "effect": "EFFECT_ALLOW",
         "roles": ["author"],
         "condition": {
-          "expr": "R.attribute.owner_id == P.id"
+          "match": {
+            "expr": "has(R.attr.owner_id) && R.attr.owner_id == P.id"
+          }
         }
       }
     ]
