@@ -3,7 +3,7 @@
   "resourcePolicy": {
     "version": "default",
     "resource": "document",
-    "rule": [
+    "rules": [
       {
         "actions": ["read"],
         "effect": "EFFECT_ALLOW",
