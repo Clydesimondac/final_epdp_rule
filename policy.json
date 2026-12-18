@@ -7,7 +7,12 @@
       {
         "actions": ["read"],
         "effect": "EFFECT_ALLOW",
-        "roles": ["visitor"]
+        "roles": ["visitor"],
+        "condition": {
+          "match": {
+            "expr": "R.attr.status == \"PUBLISHED\""
+          }
+        }
       },
       {
         "actions": ["read", "accept", "decline"],
