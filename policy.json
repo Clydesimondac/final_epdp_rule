@@ -12,17 +12,12 @@
       {
         "actions": ["read"],
         "effect": "EFFECT_ALLOW",
-        "roles": ["staff"]
+        "roles": ["visitor"]
       },
       {
-        "actions": ["read", "write", "update", "unpublish", "delete"],
+        "actions": ["read", "update", "delete"],
         "effect": "EFFECT_ALLOW",
-        "roles": ["author"],
-        "condition": {
-          "match": {
-            "expr": "has(R.attr.owner_id) && R.attr.owner_id == P.id"
-          }
-        }
+        "roles": ["owner"]
       }
     ]
   }
