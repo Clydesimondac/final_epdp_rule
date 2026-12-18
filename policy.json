@@ -10,6 +10,11 @@
         "roles": ["visitor"]
       },
       {
+        "actions" : ["read"],
+        "effect" : "EFFECT_ALLOW",
+        "roles" : ["staff"]
+      }
+      {
         "actions": ["read", "write", "update", "unpublish", "delete"],
         "effect": "EFFECT_ALLOW",
         "roles": ["author"],
