@@ -10,9 +10,9 @@
         "roles": ["visitor"]
       },
       {
-        "actions": ["read"],
+        "actions": ["read", "accept", "decline"],
         "effect": "EFFECT_ALLOW",
-        "roles": ["visitor"]
+        "roles": ["manager"]
       },
       {
         "actions": ["read", "update", "delete"],
