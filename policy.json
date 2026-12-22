@@ -5,7 +5,7 @@
     "resource": "article",
     "rules": [
       {
-        "actions": ["read", "create", "approve"],
+        "actions": ["read", "create"],
         "effect": "EFFECT_ALLOW",
         "roles": ["staff"]
       },
