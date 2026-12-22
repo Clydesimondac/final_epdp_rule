@@ -2,33 +2,12 @@
   "apiVersion": "api.cerbos.dev/v1",
   "resourcePolicy": {
     "version": "default",
-    "resource": "document",
+    "resource": "article",
     "rules": [
-      {
-        "actions": ["read"],
-        "effect": "EFFECT_ALLOW",
-        "roles": ["visitor"],
-        "condition": {
-          "match": {
-            "expr": "R.attr.status == \"PUBLISHED\""
-          }
-        }
-      },
-
       {
         "actions": ["read", "create", "approve"],
         "effect": "EFFECT_ALLOW",
         "roles": ["staff"]
-      },
-      {
-        "actions": ["read", "accept", "decline"],
-        "effect": "EFFECT_ALLOW",
-        "roles": ["manager", "staff"]
-      },
-      {
-        "actions": ["*"],
-        "effect": "EFFECT_ALLOW",
-        "roles": ["owner"]
       }
     ]
   }
