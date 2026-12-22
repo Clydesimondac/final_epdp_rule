@@ -14,13 +14,19 @@
           }
         }
       },
+
+      {
+        "actions": ["read", "create", "approve"],
+        "effect": "EFFECT_ALLOW",
+        "roles": ["staff"]
+      },
       {
         "actions": ["read", "accept", "decline"],
         "effect": "EFFECT_ALLOW",
-        "roles": ["manager"]
+        "roles": ["manager", "staff"]
       },
       {
-        "actions": ["read", "update", "delete"],
+        "actions": ["*"],
         "effect": "EFFECT_ALLOW",
         "roles": ["owner"]
       }
