@@ -1,0 +1,17 @@
+{
+  "apiVersion": "api.cerbos.dev/v1",
+  "derivedRoles": {
+    "name": "article_roles",
+    "definitions": [
+      {
+        "name": "author",
+        "parentRoles": ["user", "staff", "manager"],
+        "condition": {
+          "match": {
+            "expr": "request.resource.attr.owner_id == request.principal.id"
+          }
+        }
+      }
+    ]
+  }
+}

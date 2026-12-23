@@ -3,22 +3,112 @@
   "resourcePolicy": {
     "version": "default",
     "resource": "article",
+    "importDerivedRoles": ["article_roles"],
     "rules": [
       {
-        "actions": ["read", "create"],
+        "actions": ["view"],
         "effect": "EFFECT_ALLOW",
-        "roles": ["staff"]
-      },
-
-      {
-        "actions": ["approve"],
-        "effect": "EFFECT_ALLOW",
-        "roles": ["staff"],
+        "roles": ["visitor", "user", "staff", "manager"],
         "condition": {
           "match": {
-            "expr": "P.id != R.attr.owner_id"
+            "expr": "request.resource.attr.status == \"approved\""
           }
         }
+      },
+      {
+        "actions": ["view"],
+        "effect": "EFFECT_ALLOW",
+        "roles": ["staff", "manager"],
+        "condition": {
+          "match": {
+            "expr": "request.resource.attr.status != \"draft\""
+          }
+        }
+      },
+      {
+        "actions": ["create"],
+        "effect": "EFFECT_ALLOW",
+        "roles": ["user", "staff", "manager"]
+      },
+      {
+        "actions": ["view"],
+        "effect": "EFFECT_ALLOW",
+        "derivedRoles": ["author"]
+      },
+      {
+        "actions": ["update"],
+        "effect": "EFFECT_ALLOW",
+        "derivedRoles": ["author"],
+        "condition": {
+          "match": {
+            "expr": "request.resource.attr.status in [\"draft\", \"declined\"]"
+          }
+        }
+      },
+      {
+        "actions": ["publish"],
+        "effect": "EFFECT_ALLOW",
+        "derivedRoles": ["author"],
+        "condition": {
+          "match": {
+            "expr": "request.resource.attr.status in [\"draft\", \"declined\"]"
+          }
+        }
+      },
+      {
+        "actions": ["unpublish"],
+        "effect": "EFFECT_ALLOW",
+        "derivedRoles": ["author"],
+        "condition": {
+          "match": {
+            "expr": "request.resource.attr.status in [\"pending\", \"approved\"]"
+          }
+        }
+      },
+      {
+        "actions": ["delete"],
+        "effect": "EFFECT_ALLOW",
+        "derivedRoles": ["author"],
+        "condition": {
+          "match": {
+            "expr": "request.resource.attr.status != \"approved\""
+          }
+        }
+      },
+      {
+        "actions": ["approve", "decline"],
+        "effect": "EFFECT_ALLOW",
+        "roles": ["staff", "manager"],
+        "condition": {
+          "match": {
+            "expr": "request.resource.attr.status == \"pending\""
+          }
+        }
+      },
+      {
+        "actions": ["unpublish"],
+        "effect": "EFFECT_ALLOW",
+        "roles": ["manager"],
+        "condition": {
+          "match": {
+            "expr": "request.resource.attr.status == \"approved\""
+          }
+        }
+      },
+      {
+        "actions": ["delete"],
+        "effect": "EFFECT_ALLOW",
+        "roles": ["manager"]
+      },
+      {
+        "actions": ["approve", "decline"],
+        "effect": "EFFECT_DENY",
+        "derivedRoles": ["author"]
+      },
+      {
+        "actions": ["*"],
+        "effect": "EFFECT_ALLOW",
+        "roles": ["owner"]
       }
     ]
   }
